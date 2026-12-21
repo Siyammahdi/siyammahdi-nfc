@@ -47,6 +47,7 @@ export function Layers() {
                 <span className="label shrink-0 text-dim">{`0${i + 1}`}</span>
               </div>
               <p className="mt-1 text-[0.9375rem] text-mute">{layer.line}</p>
+              {layer.tools.length > 0 && (
               <ul className="mt-3.5 flex flex-wrap gap-1.5">
                 {layer.tools.map((tool, t) => (
                   <li
@@ -60,6 +61,7 @@ export function Layers() {
                   </li>
                 ))}
               </ul>
+              )}
             </div>
           </li>
         );
