@@ -57,7 +57,7 @@ export default function Home() {
             className="fade-up mt-5 text-balance text-center text-[1.0625rem] leading-[1.5] text-mute"
             style={{ animationDelay: "700ms" }}
           >
-            Full-stack developer building web products, business systems and AI automation.
+            I build software that still works in the second month, not just on demo day.
           </p>
 
           <div className="fade-up mt-7" style={{ animationDelay: "850ms" }}>
@@ -69,10 +69,10 @@ export default function Home() {
           <Section label="About" id="about">
             <Reveal>
               <p className="text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.125rem]">
-                <span className="text-bone">I am a full-stack developer at Techwitpro in Dhaka.</span> Since March 2025 I have delivered 25+ client and internal projects, working across Next.js, Django and Webflow depending on what each project needs.{" "}
+                <span className="text-bone">I care about what happens after launch.</span> Anyone can make software look finished; the real test is the second month, when real users and real payments start coming in. So I build with that in mind from the start: clean structure, safe handling of money and data, and code another developer can understand.{" "}
                 <span className="text-bone">
-                  Outside that, I built an enrollment and billing platform used by 3,000+ students, and a rental ERP managing 1,000+ machines.{" "}
-                  <span className="font-serif italic tracking-[-0.01em] text-signal">I use AI tools daily, and verify everything before it ships.</span>
+                  In this AI era, tools change fast, and I adapt to any stack the project needs.{" "}
+                  <span className="font-serif italic tracking-[-0.01em] text-signal">What does not change is judgment: knowing what to build, what to keep simple, and what to say no to.</span>
                 </span>
               </p>
             </Reveal>
@@ -94,17 +94,17 @@ export default function Home() {
             </Reveal>
           </Section>
 
-          <Section label="Selected work" id="work" title="Selected projects" aside={`0${work.length}`}>
+          <Section label="Selected work" id="work" title="Selected work" aside={`0${work.length}`}>
             <Reveal>
               <WorkGallery />
             </Reveal>
           </Section>
 
-          <Section label="How I build" id="stack" title="Technical stack">
+          <Section label="How I build" id="stack" title="How I build">
             <Layers />
           </Section>
 
-          <Section label="Path" id="path" title="Experience">
+          <Section label="Path" id="path" title="Where I have worked">
             <Reveal>
               <ol className="border-t border-line">
                 {path.map((p, i) => (
@@ -122,7 +122,7 @@ export default function Home() {
             </Reveal>
           </Section>
 
-          <Section label="Voices" id="voices" title="Testimonials">
+          <Section label="Voices" id="voices" title="What clients say">
             <Reveal>
               <Voices />
             </Reveal>
@@ -135,12 +135,12 @@ export default function Home() {
                 {profile.availability}
               </p>
               <h2 className="mt-5 text-[2.75rem] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-[4rem]">
-                Let&apos;s build
+                Building something
                 <br />
-                something <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">useful.</span>
+                that has to <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">last?</span>
               </h2>
               <p className="mt-5 max-w-md text-mute">
-                For remote roles, freelance projects or collaboration, email me or message on WhatsApp.
+                Tell me about it. I reply to every serious message, usually within a day.
               </p>
             </Reveal>
 
