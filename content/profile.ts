@@ -19,9 +19,9 @@ export const profile = {
   coords: "23.81°N 90.41°E",
   timezone: "Asia/Dhaka",
   cardId: "SM/001",
-  availability: "Open to remote roles and select projects",
+  availability: "Building at Techwitpro, Dhaka",
   summary:
-    "I take web products from first sketch to production with full ownership, adding AI automation where it actually helps.",
+    "Most of my work starts as a messy business problem. I turn it into software people can actually run their day on.",
 } as const;
 
 export const contact = {
@@ -37,8 +37,8 @@ export const contact = {
 
 export const facts = [
   { label: "Now", value: "Full-Stack Developer", detail: "Techwitpro, Dhaka" },
-  { label: "Building", value: "2+ years", detail: "Client and agency work" },
-  { label: "Reach", value: "Remote-ready", detail: "Teams anywhere, GMT+6" },
+  { label: "Shipped", value: "25+ projects", detail: "At Techwitpro alone" },
+  { label: "Clock", value: "GMT+6", detail: "Dhaka, easy overlap with EU and Gulf" },
 ] as const;
 
 export type Layer = {
@@ -53,37 +53,37 @@ export const layers: readonly Layer[] = [
   {
     id: "interface",
     name: "Interface",
-    line: "Where I started, still my strongest ground.",
+    line: "The part users judge first. I still sweat the details here.",
     tools: ["React", "Next.js", "TypeScript", "Tailwind", "Webflow"],
   },
   {
     id: "api",
     name: "API",
-    line: "Typed routes and services with clear edges.",
+    line: "Boring in the right places, so the product can be interesting.",
     tools: ["Node.js", "Express", "NestJS", "Python", "Django"],
   },
   {
     id: "data",
     name: "Data",
-    line: "Schemas that survive real users.",
+    line: "Designed for the second year, not just launch day.",
     tools: ["PostgreSQL", "Prisma", "MongoDB", "Supabase", "Redis"],
   },
   {
     id: "auth",
     name: "Auth & money",
-    line: "Roles, OTP, and billing that doesn't double charge.",
+    line: "The unglamorous parts that decide whether people trust you.",
     tools: ["JWT", "Resend", "SSLCOMMERZ", "BullMQ"],
   },
   {
     id: "ai",
     name: "AI & automation",
-    line: "AI for speed, my judgment for what ships.",
+    line: "I use AI every day. I also check its work like a reviewer.",
     tools: ["Cursor", "Claude", "LLM APIs", "n8n", "Zapier"],
   },
   {
     id: "ship",
     name: "Ship",
-    line: "Deployed, monitored, maintained.",
+    line: "Launch is the middle of the job, not the end.",
     tools: ["Docker", "Vercel", "Render", "Linux", "Git"],
   },
 ];
@@ -94,20 +94,20 @@ export const path = [
     when: "Now",
     role: "Full-Stack Developer",
     place: "Techwitpro",
-    note: "25+ client and internal projects delivered end to end, across Next.js, Django and Webflow.",
+    note: "Whatever the project needs: Next.js, Django, Webflow, sometimes all three in one month.",
   },
   {
     id: "uqidev",
     when: "Feb 2024 – Jan 2025",
     role: "Web Developer",
     place: "UQIDEV, Remote",
-    note: "Frontend interfaces for client projects and landing pages, alongside senior developers.",
+    note: "Where I learned how production work actually moves: tickets, reviews, deadlines.",
   },
   {
     id: "study",
     when: "Ongoing",
     role: "Diploma in CST",
     place: "Habiganj Polytechnic Institute",
-    note: "Computer Science & Technology.",
+    note: "Studying alongside full-time work.",
   },
 ] as const;
