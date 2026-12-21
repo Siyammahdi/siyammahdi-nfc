@@ -57,8 +57,8 @@ export default function Home() {
             className="fade-up mt-5 text-balance text-center text-[1.0625rem] leading-[1.5] text-mute"
             style={{ animationDelay: "700ms" }}
           >
-            Full-stack developer in Dhaka. I build products from the interface down to the server,{" "}
-            <span className="font-serif text-[1.25rem] italic text-bone">then keep them running.</span>
+            I build the whole thing: screens, servers, payments, the parts nobody sees.{" "}
+            <span className="font-serif text-[1.25rem] italic text-bone">Then I stay around.</span>
           </p>
 
           <div className="fade-up mt-7" style={{ animationDelay: "850ms" }}>
@@ -70,11 +70,10 @@ export default function Home() {
           <Section label="About" id="about">
             <Reveal>
               <p className="text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.125rem]">
-                <span className="text-bone">I started at the interface.</span> Clean screens, honest motion. Then the
-                work pulled me down the stack: APIs, databases, auth, payments, deploys.{" "}
+                <span className="text-bone">I came in through the front door:</span> pixels, motion, making things feel right. Then clients started asking who would build the rest. So I learned the rest.{" "}
                 <span className="text-bone">
-                  Now I take products from first sketch to production,{" "}
-                  <span className="font-serif italic tracking-[-0.01em] text-signal">and I stay after launch.</span>
+                  These days I own products end to end,{" "}
+                  <span className="font-serif italic tracking-[-0.01em] text-signal">from a rough idea to the 2am bug fix.</span>
                 </span>
               </p>
             </Reveal>
@@ -96,17 +95,17 @@ export default function Home() {
             </Reveal>
           </Section>
 
-          <Section label="Selected work" id="work" title="Real clients, real deadlines." aside={`0${work.length}`}>
+          <Section label="Selected work" id="work" title="Work that had to work." aside={`0${work.length}`}>
             <Reveal>
               <WorkGallery />
             </Reveal>
           </Section>
 
-          <Section label="How I build" id="stack" title="The stack, in the order a request travels.">
+          <Section label="How I build" id="stack" title="How a request travels through my stack.">
             <Layers />
           </Section>
 
-          <Section label="Path" id="path" title="Short so far. Moving fast.">
+          <Section label="Path" id="path" title="Two years, a lot of shipping.">
             <Reveal>
               <ol className="border-t border-line">
                 {path.map((p, i) => (
@@ -124,7 +123,7 @@ export default function Home() {
             </Reveal>
           </Section>
 
-          <Section label="Voices" id="voices" title="People I've built with.">
+          <Section label="Voices" id="voices" title="Said by people who paid me.">
             <Reveal>
               <Voices />
             </Reveal>
@@ -137,13 +136,12 @@ export default function Home() {
                 {profile.availability}
               </p>
               <h2 className="mt-5 text-[2.75rem] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-[4rem]">
-                Got something
+                Have a problem
                 <br />
-                <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">real</span> to build?
+                software should <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">solve?</span>
               </h2>
               <p className="mt-5 max-w-md text-mute">
-                Products where engineering and design meet are my favourite kind. Tell me what you&apos;re making and
-                I&apos;ll get back to you.
+                Tell me what is slow, manual or breaking in your business. If software can fix it, I will tell you how. If it cannot, I will tell you that too.
               </p>
             </Reveal>
 
@@ -158,9 +156,9 @@ export default function Home() {
                   <QrCode value={siteUrl} label="QR code to open this card on your phone" />
                 </div>
                 <div>
-                  <p className="text-lg font-medium tracking-[-0.015em]">Take this card with you.</p>
+                  <p className="text-lg font-medium tracking-[-0.015em]">Keep my number.</p>
                   <p className="mt-1 text-[0.9375rem] text-mute">
-                    Scan with your phone camera to open it there, then save the contact in one tap.
+                    Point your camera at it. My contact saves itself, no typing.
                   </p>
                 </div>
               </div>
