@@ -21,7 +21,7 @@ export const profile = {
   cardId: "SM/001",
   availability: "Full-Stack Developer at Techwitpro",
   summary:
-    "Full-stack developer based in Dhaka, building web products and business systems with Next.js, TypeScript and Node.js.",
+    "Full-stack developer in Dhaka. I build software that holds up after launch, and adapt to any stack the project needs.",
 } as const;
 
 export const contact = {
@@ -53,37 +53,37 @@ export const layers: readonly Layer[] = [
   {
     id: "interface",
     name: "Interface",
-    line: "Responsive interfaces with React and Next.js.",
+    line: "Fast, clear interfaces people do not need training for.",
     tools: ["React", "Next.js", "TypeScript", "Tailwind", "Webflow"],
   },
   {
     id: "api",
     name: "API",
-    line: "APIs and services in Node.js, Express and NestJS.",
+    line: "Simple APIs with clear rules, so the frontend never guesses.",
     tools: ["Node.js", "Express", "NestJS", "Python", "Django"],
   },
   {
     id: "data",
     name: "Data",
-    line: "PostgreSQL and MongoDB schemas, modeled around real usage.",
+    line: "Data modeled around how the business really works.",
     tools: ["PostgreSQL", "Prisma", "MongoDB", "Supabase", "Redis"],
   },
   {
     id: "auth",
     name: "Auth & money",
-    line: "Authentication, role-based access and payment integration.",
+    line: "Payments and access handled carefully, because mistakes here cost trust.",
     tools: ["JWT", "Resend", "SSLCOMMERZ", "BullMQ"],
   },
   {
     id: "ai",
     name: "AI & automation",
-    line: "LLM features and workflow automation with n8n and Zapier.",
+    line: "Automation where it saves real hours, not where it looks fancy.",
     tools: ["Cursor", "Claude", "LLM APIs", "n8n", "Zapier"],
   },
   {
     id: "ship",
     name: "Ship",
-    line: "Deployment on Vercel, Render and Docker.",
+    line: "Deployed properly, with a way to fix things fast when needed.",
     tools: ["Docker", "Vercel", "Render", "Linux", "Git"],
   },
 ];
@@ -94,14 +94,14 @@ export const path = [
     when: "Now",
     role: "Full-Stack Developer",
     place: "Techwitpro",
-    note: "Delivered 25+ client and internal projects across Next.js, Django and Webflow.",
+    note: "Client and internal products, owned from planning to deployment.",
   },
   {
     id: "uqidev",
     when: "Feb 2024 – Jan 2025",
     role: "Web Developer",
     place: "UQIDEV, Remote",
-    note: "Built frontend interfaces for client projects and landing pages.",
+    note: "Frontend work on client projects, learning production standards.",
   },
   {
     id: "study",
