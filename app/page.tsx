@@ -69,10 +69,10 @@ export default function Home() {
           <Section label="About" id="about">
             <Reveal>
               <p className="text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.125rem]">
-                <span className="text-bone">I care about what happens after launch.</span> Anyone can make software look finished; the real test is the second month, when real users and real payments start coming in. So I build with that in mind from the start: clean structure, safe handling of money and data, and code another developer can understand.{" "}
+                <span className="text-bone">Anyone can make software look finished.</span> The real test is the second month, when real users and real payments arrive. I build for that from day one.{" "}
                 <span className="text-bone">
-                  In this AI era, tools change fast, and I adapt to any stack the project needs.{" "}
-                  <span className="font-serif italic tracking-[-0.01em] text-signal">What does not change is judgment: knowing what to build, what to keep simple, and what to say no to.</span>
+                  Tools change fast in this AI era, and I adapt to any stack.{" "}
+                  <span className="font-serif italic tracking-[-0.01em] text-signal">Judgment is what stays.</span>
                 </span>
               </p>
             </Reveal>
