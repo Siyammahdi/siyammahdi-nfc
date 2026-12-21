@@ -37,12 +37,12 @@ export const work: readonly Work[] = [
     kind: "Platform",
     year: "2025",
     timeline: "6 weeks",
-    teaser: "Enrollment, subscription billing and student management for an online academy.",
+    teaser: "The system behind an academy's enrollment, fees and student records.",
     problem:
-      "The academy teaches through Telegram and Zoom, but enrollment, payments and student records were managed manually. They needed one system for the business side.",
+      "Classes happen on Telegram and Zoom. But enrollment, fee collection and student records were manual work, and manual work breaks at scale.",
     built:
-      "Built concurrency-safe enrollment, idempotent SSLCOMMERZ billing, role-based access, background jobs and automated email, with unit and end-to-end tests.",
-    result: "Serving 3,000+ students, handling approximately BDT 300K in monthly subscription transactions.",
+      "I built enrollment that cannot oversell seats, billing that cannot charge a student twice, and background jobs for invoices, penalties and email. Tested, because money is involved.",
+    result: "Now runs daily for 3,000+ students, with around BDT 300K in subscription payments every month.",
     stack: ["Next.js", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "BullMQ", "SSLCOMMERZ"],
     cover: shot("academy", "Product overview"),
     shots: [
@@ -59,12 +59,12 @@ export const work: readonly Work[] = [
     year: "2025",
     timeline: "10 weeks",
     client: "Sewing Tech International",
-    teaser: "Rental management for garment machines across 40 to 50 factories.",
+    teaser: "Every rental machine, every factory, every due payment, in one system.",
     problem:
-      "Sewing Tech International rents garment machines to factories and tracked inventory, challans and payments in spreadsheets.",
+      "Sewing Tech rents machines to garment factories. Tracking them in spreadsheets meant nobody fully trusted the numbers.",
     built:
-      "Built machine inventory and in/out tracking, challans, invoicing, payment tracking and factory-wise statements.",
-    result: "Managing 1,000+ machines with a complete rental and payment history per factory.",
+      "I built inventory with in/out tracking, challans, invoicing and a clear statement for each factory.",
+    result: "1,000+ machines across 40 to 50 factories, with full rental and payment history.",
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Redis", "Docker"],
     cover: shot("rental", "Fleet overview", 788),
     shots: [
@@ -78,11 +78,11 @@ export const work: readonly Work[] = [
     kind: "Commerce",
     year: "2025",
     timeline: "5 weeks",
-    teaser: "Fashion e-commerce storefront with an admin dashboard.",
+    teaser: "A fashion store that is easy to shop, and easy to run.",
     problem:
-      "The brand needed an online store and a dashboard to manage products, orders and revenue.",
+      "The brand needed a storefront customers enjoy, and a dashboard the team can run alone.",
     built:
-      "Built the storefront, cart and checkout, plus an admin panel for orders, products and sales.",
+      "Storefront, cart and checkout for customers. Orders, products and revenue for the team.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind"],
     cover: shot("nahda", "Storefront"),
     shots: [
@@ -98,11 +98,11 @@ export const work: readonly Work[] = [
     kind: "Commerce",
     year: "2024",
     timeline: "4 weeks",
-    teaser: "Grocery marketplace with vendor and order management.",
+    teaser: "Grocery shopping for customers, control for the team.",
     problem:
-      "The marketplace needed a storefront for customers and tools to manage vendors, products and orders.",
+      "A marketplace with many vendors needs more than a pretty storefront. It needs control.",
     built:
-      "Built category browsing and checkout, with an admin dashboard for revenue, orders, products and vendors.",
+      "Category browsing and checkout up front, vendor and order management behind it.",
     stack: ["React", "Node.js", "MongoDB", "Tailwind"],
     cover: shot("nest", "Storefront"),
     shots: [
