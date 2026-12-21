@@ -11,17 +11,17 @@ export const profile = {
   firstName: "Siyam",
   lastName: "Mahdi",
   name: "Siyam Mahdi",
-  role: "Full-stack developer",
+  role: "Full-Stack Engineer",
   company: "Techwitpro",
-  title: "MERN Stack Developer",
+  title: "Full-Stack Engineer",
   city: "Dhaka",
   country: "Bangladesh",
   coords: "23.81°N 90.41°E",
   timezone: "Asia/Dhaka",
   cardId: "SM/001",
-  availability: "Open to select projects",
+  availability: "Open to remote roles and select projects",
   summary:
-    "Full-stack developer in Dhaka. I build products from the interface down to the server, then keep them running after launch.",
+    "I take web products from first sketch to production with full ownership, adding AI automation where it actually helps.",
 } as const;
 
 export const contact = {
@@ -36,7 +36,7 @@ export const contact = {
 } as const;
 
 export const facts = [
-  { label: "Now", value: "MERN Stack Developer", detail: "Techwitpro, Dhaka" },
+  { label: "Now", value: "Full-Stack Developer", detail: "Techwitpro, Dhaka" },
   { label: "Building", value: "2+ years", detail: "Client and agency work" },
   { label: "Reach", value: "Remote-ready", detail: "Teams anywhere, GMT+6" },
 ] as const;
@@ -60,7 +60,7 @@ export const layers: readonly Layer[] = [
     id: "api",
     name: "API",
     line: "Typed routes and services with clear edges.",
-    tools: ["Node.js", "Express", "NestJS"],
+    tools: ["Node.js", "Express", "NestJS", "Python", "Django"],
   },
   {
     id: "data",
@@ -75,6 +75,12 @@ export const layers: readonly Layer[] = [
     tools: ["JWT", "Resend", "SSLCOMMERZ", "BullMQ"],
   },
   {
+    id: "ai",
+    name: "AI & automation",
+    line: "AI for speed, my judgment for what ships.",
+    tools: ["Cursor", "Claude", "LLM APIs", "n8n", "Zapier"],
+  },
+  {
     id: "ship",
     name: "Ship",
     line: "Deployed, monitored, maintained.",
@@ -86,16 +92,16 @@ export const path = [
   {
     id: "techwitpro",
     when: "Now",
-    role: "MERN Stack Developer",
+    role: "Full-Stack Developer",
     place: "Techwitpro",
-    note: "Client products and internal systems, from first commit to production.",
+    note: "25+ client and internal projects delivered end to end, across Next.js, Django and Webflow.",
   },
   {
     id: "uqidev",
-    when: "Feb – Jun 2024",
-    role: "Web Developer Intern",
-    place: "Uqidev",
-    note: "First professional step. Real tickets, real reviews.",
+    when: "Feb 2024 – Jan 2025",
+    role: "Web Developer",
+    place: "UQIDEV, Remote",
+    note: "Frontend interfaces for client projects and landing pages, alongside senior developers.",
   },
   {
     id: "study",
