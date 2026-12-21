@@ -69,10 +69,10 @@ export default function Home() {
           <Section label="About" id="about">
             <Reveal>
               <p className="text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.125rem]">
-                <span className="text-bone">Anyone can make software look finished.</span> The real test is the second month, when real users and real payments arrive. I build for that from day one.{" "}
+                <span className="text-bone">Anyone can make software look finished.</span> The real test begins when people start depending on it. I build for that from day one.{" "}
                 <span className="text-bone">
-                  Tools change fast in this AI era, and I adapt to any stack.{" "}
-                  <span className="font-serif italic tracking-[-0.01em] text-signal">Judgment is what stays.</span>
+                  Tools change fast in this AI era, but{" "}
+                  <span className="font-serif italic tracking-[-0.01em] text-signal">I can adapt to any stack even faster.</span>
                 </span>
               </p>
             </Reveal>
