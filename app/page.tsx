@@ -100,7 +100,7 @@ export default function Home() {
             </Reveal>
           </Section>
 
-          <Section label="How I build" id="stack" title="How I build">
+          <Section label="What you get" id="stack" title="What you get when you hire me">
             <Layers />
           </Section>
 
