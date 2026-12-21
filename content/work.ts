@@ -37,12 +37,12 @@ export const work: readonly Work[] = [
     kind: "Platform",
     year: "2025",
     timeline: "6 weeks",
-    teaser: "Enrollment, subscriptions and billing for a real academy, on a hard deadline.",
+    teaser: "The business layer behind an academy teaching thousands of students online.",
     problem:
       "The academy needed one system for enrollment, students, teachers, courses and subscription billing. Classes happen on Telegram and Zoom, so this is the business layer, not an LMS.",
     built:
       "Capacity-safe enrollment, idempotent billing through SSLCOMMERZ, role-based access for admins, teachers and students, and background jobs for penalties, invoices and email.",
-    result: "Live on Vercel and Render with OTP verification and backend test coverage.",
+    result: "In daily use by 3,000+ students, with subscription payments of roughly BDT 300K moving through it every month.",
     stack: ["Next.js", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "BullMQ", "SSLCOMMERZ"],
     cover: shot("academy", "Product overview"),
     shots: [
@@ -59,11 +59,12 @@ export const work: readonly Work[] = [
     year: "2025",
     timeline: "10 weeks",
     client: "Sewing Tech International",
-    teaser: "Which machines are out, which came back, and what every factory owes.",
+    teaser: "One place to see where every rental machine is, and what each factory owes.",
     problem:
       "Sewing Tech rents garment machines to factories. They were tracking fleet, challans and dues across spreadsheets and memory.",
     built:
       "Fleet tracking across rent, stock and maintenance, delivery challans, invoicing, payments and per-factory statements in one system.",
+    result: "Runs the rental operation for a fleet of over a thousand machines spread across dozens of factories.",
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Redis", "Docker"],
     cover: shot("rental", "Fleet overview", 788),
     shots: [
