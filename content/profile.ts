@@ -48,43 +48,43 @@ export type Layer = {
   tools: readonly string[];
 };
 
-/** The stack, ordered the way a request travels through a product. */
+/** What working with Siyam actually gives a team. */
 export const layers: readonly Layer[] = [
   {
-    id: "interface",
-    name: "Interface",
-    line: "Fast, clear interfaces people do not need training for.",
-    tools: ["React", "Next.js", "TypeScript", "Tailwind", "Webflow"],
+    id: "ownership",
+    name: "End-to-end ownership",
+    line: "I take responsibility for the full product: planning, development, deployment and ongoing fixes. Nothing falls between people.",
+    tools: [],
   },
   {
-    id: "api",
-    name: "API",
-    line: "Simple APIs with clear rules, so the frontend never guesses.",
-    tools: ["Node.js", "Express", "NestJS", "Python", "Django"],
+    id: "stacks",
+    name: "Comfortable across stacks",
+    line: "TypeScript and web are my core, but I adapt quickly to new tools and skills when a project requires it.",
+    tools: [],
   },
   {
-    id: "data",
-    name: "Data",
-    line: "Data modeled around how the business really works.",
-    tools: ["PostgreSQL", "Prisma", "MongoDB", "Supabase", "Redis"],
-  },
-  {
-    id: "auth",
-    name: "Auth & money",
-    line: "Payments and access handled carefully, because mistakes here cost trust.",
-    tools: ["JWT", "Resend", "SSLCOMMERZ", "BullMQ"],
+    id: "reliability",
+    name: "Reliability by design",
+    line: "I plan for edge cases early, from duplicate payments to race conditions, so the system stays stable under real use.",
+    tools: [],
   },
   {
     id: "ai",
-    name: "AI & automation",
-    line: "Automation where it saves real hours, not where it looks fancy.",
-    tools: ["Cursor", "Claude", "LLM APIs", "n8n", "Zapier"],
+    name: "AI-assisted, human-verified",
+    line: "AI writes my first drafts. I review, test, and take responsibility for what actually ships before it reaches production.",
+    tools: [],
   },
   {
-    id: "ship",
-    name: "Ship",
-    line: "Deployed properly, with a way to fix things fast when needed.",
-    tools: ["Docker", "Vercel", "Render", "Linux", "Git"],
+    id: "business",
+    name: "Business understanding first",
+    line: "I start by understanding how the business operates and where it loses time. The technology decisions come after that.",
+    tools: [],
+  },
+  {
+    id: "automation",
+    name: "Practical automation",
+    line: "Where a repetitive process can be automated safely, I automate it. Where it cannot, I will tell you honestly.",
+    tools: [],
   },
 ];
 
