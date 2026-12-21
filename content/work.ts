@@ -37,12 +37,12 @@ export const work: readonly Work[] = [
     kind: "Platform",
     year: "2025",
     timeline: "6 weeks",
-    teaser: "The business layer behind an academy teaching thousands of students online.",
+    teaser: "Classes run on Telegram and Zoom. Everything else runs here.",
     problem:
-      "The academy needed one system for enrollment, students, teachers, courses and subscription billing. Classes happen on Telegram and Zoom, so this is the business layer, not an LMS.",
+      "Enrollment lived in chats, payments in screenshots, student records in someone's head. The academy needed one place for all of it, without pretending to be an LMS.",
     built:
-      "Capacity-safe enrollment, idempotent billing through SSLCOMMERZ, role-based access for admins, teachers and students, and background jobs for penalties, invoices and email.",
-    result: "In daily use by 3,000+ students, with subscription payments of roughly BDT 300K moving through it every month.",
+      "Seats that cannot be oversold, billing that cannot charge twice, separate doors for admins, teachers and students, and background jobs quietly handling penalties, invoices and email.",
+    result: "Thousands of students enroll and pay through it now. A few lakh taka of subscriptions pass through every month without anyone reconciling by hand.",
     stack: ["Next.js", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "BullMQ", "SSLCOMMERZ"],
     cover: shot("academy", "Product overview"),
     shots: [
@@ -59,12 +59,12 @@ export const work: readonly Work[] = [
     year: "2025",
     timeline: "10 weeks",
     client: "Sewing Tech International",
-    teaser: "One place to see where every rental machine is, and what each factory owes.",
+    teaser: "A thousand machines, dozens of factories, zero spreadsheets.",
     problem:
-      "Sewing Tech rents garment machines to factories. They were tracking fleet, challans and dues across spreadsheets and memory.",
+      "Sewing Tech rents sewing machines to garment factories. Which machine is where, and who owes what, used to live in spreadsheets and memory. Memory loses.",
     built:
-      "Fleet tracking across rent, stock and maintenance, delivery challans, invoicing, payments and per-factory statements in one system.",
-    result: "Runs the rental operation for a fleet of over a thousand machines spread across dozens of factories.",
+      "Every machine tracked through rent, stock and maintenance. Challans, invoices, payments and a statement per factory, generated instead of assembled.",
+    result: "The office stopped asking around. The system answers: where it is, when it went, what is due.",
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Redis", "Docker"],
     cover: shot("rental", "Fleet overview", 788),
     shots: [
@@ -78,11 +78,11 @@ export const work: readonly Work[] = [
     kind: "Commerce",
     year: "2025",
     timeline: "5 weeks",
-    teaser: "A premium fashion storefront with checkout and a quiet admin behind it.",
+    teaser: "A shop that looks expensive, and an admin that stays out of the way.",
     problem:
-      "The brand needed a public shop for browsing and buying, and somewhere calm to run products and orders day to day.",
+      "The brand wanted a storefront with some taste, and a back office the team could run without calling a developer.",
     built:
-      "Editorial storefront, cart and checkout, plus Nahda Admin for revenue, orders and catalog.",
+      "Editorial product pages, cart and checkout up front. Revenue, orders and catalog behind a login.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind"],
     cover: shot("nahda", "Storefront"),
     shots: [
@@ -98,11 +98,11 @@ export const work: readonly Work[] = [
     kind: "Commerce",
     year: "2024",
     timeline: "4 weeks",
-    teaser: "Grocery storefront plus the control room for orders, vendors and sales.",
+    teaser: "Groceries up front, operations in the back.",
     problem:
-      "A grocery marketplace needed a shopping-ready storefront and a place to run catalog, orders and vendors.",
+      "A grocery marketplace with more vendors than the team could track in a notebook.",
     built:
-      "Responsive storefront with category browsing, and an admin dashboard for revenue, orders, products and vendors.",
+      "Category browsing and checkout for shoppers. Revenue, orders, products and vendors for the people running it.",
     stack: ["React", "Node.js", "MongoDB", "Tailwind"],
     cover: shot("nest", "Storefront"),
     shots: [
