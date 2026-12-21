@@ -19,9 +19,9 @@ export const profile = {
   coords: "23.81°N 90.41°E",
   timezone: "Asia/Dhaka",
   cardId: "SM/001",
-  availability: "Building at Techwitpro, Dhaka",
+  availability: "Full-Stack Developer at Techwitpro",
   summary:
-    "Most of my work starts as a messy business problem. I turn it into software people can actually run their day on.",
+    "Full-stack developer based in Dhaka, building web products and business systems with Next.js, TypeScript and Node.js.",
 } as const;
 
 export const contact = {
@@ -37,8 +37,8 @@ export const contact = {
 
 export const facts = [
   { label: "Now", value: "Full-Stack Developer", detail: "Techwitpro, Dhaka" },
-  { label: "Shipped", value: "25+ projects", detail: "At Techwitpro alone" },
-  { label: "Clock", value: "GMT+6", detail: "Dhaka, easy overlap with EU and Gulf" },
+  { label: "Experience", value: "2+ years", detail: "Production web development" },
+  { label: "Location", value: "Dhaka, Bangladesh", detail: "GMT+6, remote" },
 ] as const;
 
 export type Layer = {
@@ -53,37 +53,37 @@ export const layers: readonly Layer[] = [
   {
     id: "interface",
     name: "Interface",
-    line: "The part users judge first. I still sweat the details here.",
+    line: "Responsive interfaces with React and Next.js.",
     tools: ["React", "Next.js", "TypeScript", "Tailwind", "Webflow"],
   },
   {
     id: "api",
     name: "API",
-    line: "Boring in the right places, so the product can be interesting.",
+    line: "APIs and services in Node.js, Express and NestJS.",
     tools: ["Node.js", "Express", "NestJS", "Python", "Django"],
   },
   {
     id: "data",
     name: "Data",
-    line: "Designed for the second year, not just launch day.",
+    line: "PostgreSQL and MongoDB schemas, modeled around real usage.",
     tools: ["PostgreSQL", "Prisma", "MongoDB", "Supabase", "Redis"],
   },
   {
     id: "auth",
     name: "Auth & money",
-    line: "The unglamorous parts that decide whether people trust you.",
+    line: "Authentication, role-based access and payment integration.",
     tools: ["JWT", "Resend", "SSLCOMMERZ", "BullMQ"],
   },
   {
     id: "ai",
     name: "AI & automation",
-    line: "I use AI every day. I also check its work like a reviewer.",
+    line: "LLM features and workflow automation with n8n and Zapier.",
     tools: ["Cursor", "Claude", "LLM APIs", "n8n", "Zapier"],
   },
   {
     id: "ship",
     name: "Ship",
-    line: "Launch is the middle of the job, not the end.",
+    line: "Deployment on Vercel, Render and Docker.",
     tools: ["Docker", "Vercel", "Render", "Linux", "Git"],
   },
 ];
@@ -94,20 +94,20 @@ export const path = [
     when: "Now",
     role: "Full-Stack Developer",
     place: "Techwitpro",
-    note: "Whatever the project needs: Next.js, Django, Webflow, sometimes all three in one month.",
+    note: "Delivered 25+ client and internal projects across Next.js, Django and Webflow.",
   },
   {
     id: "uqidev",
     when: "Feb 2024 – Jan 2025",
     role: "Web Developer",
     place: "UQIDEV, Remote",
-    note: "Where I learned how production work actually moves: tickets, reviews, deadlines.",
+    note: "Built frontend interfaces for client projects and landing pages.",
   },
   {
     id: "study",
     when: "Ongoing",
     role: "Diploma in CST",
     place: "Habiganj Polytechnic Institute",
-    note: "Studying alongside full-time work.",
+    note: "Computer Science & Technology, expected 2028.",
   },
 ] as const;
