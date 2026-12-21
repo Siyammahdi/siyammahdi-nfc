@@ -37,12 +37,12 @@ export const work: readonly Work[] = [
     kind: "Platform",
     year: "2025",
     timeline: "6 weeks",
-    teaser: "Classes run on Telegram and Zoom. Everything else runs here.",
+    teaser: "Enrollment, subscription billing and student management for an online academy.",
     problem:
-      "Enrollment lived in chats, payments in screenshots, student records in someone's head. The academy needed one place for all of it, without pretending to be an LMS.",
+      "The academy teaches through Telegram and Zoom, but enrollment, payments and student records were managed manually. They needed one system for the business side.",
     built:
-      "Seats that cannot be oversold, billing that cannot charge twice, separate doors for admins, teachers and students, and background jobs quietly handling penalties, invoices and email.",
-    result: "Thousands of students enroll and pay through it now. A few lakh taka of subscriptions pass through every month without anyone reconciling by hand.",
+      "Built concurrency-safe enrollment, idempotent SSLCOMMERZ billing, role-based access, background jobs and automated email, with unit and end-to-end tests.",
+    result: "Serving 3,000+ students, handling approximately BDT 300K in monthly subscription transactions.",
     stack: ["Next.js", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "BullMQ", "SSLCOMMERZ"],
     cover: shot("academy", "Product overview"),
     shots: [
@@ -59,12 +59,12 @@ export const work: readonly Work[] = [
     year: "2025",
     timeline: "10 weeks",
     client: "Sewing Tech International",
-    teaser: "A thousand machines, dozens of factories, zero spreadsheets.",
+    teaser: "Rental management for garment machines across 40 to 50 factories.",
     problem:
-      "Sewing Tech rents sewing machines to garment factories. Which machine is where, and who owes what, used to live in spreadsheets and memory. Memory loses.",
+      "Sewing Tech International rents garment machines to factories and tracked inventory, challans and payments in spreadsheets.",
     built:
-      "Every machine tracked through rent, stock and maintenance. Challans, invoices, payments and a statement per factory, generated instead of assembled.",
-    result: "The office stopped asking around. The system answers: where it is, when it went, what is due.",
+      "Built machine inventory and in/out tracking, challans, invoicing, payment tracking and factory-wise statements.",
+    result: "Managing 1,000+ machines with a complete rental and payment history per factory.",
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Redis", "Docker"],
     cover: shot("rental", "Fleet overview", 788),
     shots: [
@@ -78,11 +78,11 @@ export const work: readonly Work[] = [
     kind: "Commerce",
     year: "2025",
     timeline: "5 weeks",
-    teaser: "A shop that looks expensive, and an admin that stays out of the way.",
+    teaser: "Fashion e-commerce storefront with an admin dashboard.",
     problem:
-      "The brand wanted a storefront with some taste, and a back office the team could run without calling a developer.",
+      "The brand needed an online store and a dashboard to manage products, orders and revenue.",
     built:
-      "Editorial product pages, cart and checkout up front. Revenue, orders and catalog behind a login.",
+      "Built the storefront, cart and checkout, plus an admin panel for orders, products and sales.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind"],
     cover: shot("nahda", "Storefront"),
     shots: [
@@ -98,11 +98,11 @@ export const work: readonly Work[] = [
     kind: "Commerce",
     year: "2024",
     timeline: "4 weeks",
-    teaser: "Groceries up front, operations in the back.",
+    teaser: "Grocery marketplace with vendor and order management.",
     problem:
-      "A grocery marketplace with more vendors than the team could track in a notebook.",
+      "The marketplace needed a storefront for customers and tools to manage vendors, products and orders.",
     built:
-      "Category browsing and checkout for shoppers. Revenue, orders, products and vendors for the people running it.",
+      "Built category browsing and checkout, with an admin dashboard for revenue, orders, products and vendors.",
     stack: ["React", "Node.js", "MongoDB", "Tailwind"],
     cover: shot("nest", "Storefront"),
     shots: [
