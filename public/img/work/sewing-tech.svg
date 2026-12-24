@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#1c1c1c"/>
+<path d="M820 675 A 120 120 0 0 1 700 555" fill="none" stroke="#8aff80" stroke-opacity="0.35" stroke-width="3"/><path d="M900 675 A 200 200 0 0 1 700 475" fill="none" stroke="#8aff80" stroke-opacity="0.35" stroke-width="3"/><path d="M980 675 A 280 280 0 0 1 700 395" fill="none" stroke="#8aff80" stroke-opacity="0.35" stroke-width="3"/><path d="M1060 675 A 360 360 0 0 1 700 315" fill="none" stroke="#8aff80" stroke-opacity="0.35" stroke-width="3"/><path d="M1140 675 A 440 440 0 0 1 700 235" fill="none" stroke="#8aff80" stroke-opacity="0.35" stroke-width="3"/><path d="M1220 675 A 520 520 0 0 1 700 155" fill="none" stroke="#8aff80" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="72" cy="96" r="10" fill="#8aff80"/>
+<text x="96" y="106" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#f2fff0" opacity="0.75">COMPANY SITE</text>
+<text y="300" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#f2fff0"><tspan x="72" dy="0">Sewing Tech</tspan></text>
+<rect x="72" y="560" width="120" height="8" rx="4" fill="#8aff80"/>
+<text x="72" y="612" font-family="Arial, sans-serif" font-size="25" fill="#f2fff0" opacity="0.7">Siyam Mahdi</text>
+</svg>

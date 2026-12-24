@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#12261c"/>
+<path d="M0 420 Q 300 350 600 420 T 1200 420" fill="none" stroke="#7fd08a" stroke-opacity="0.3" stroke-width="3"/><path d="M0 480 Q 300 410 600 480 T 1200 480" fill="none" stroke="#7fd08a" stroke-opacity="0.3" stroke-width="3"/><path d="M0 540 Q 300 470 600 540 T 1200 540" fill="none" stroke="#7fd08a" stroke-opacity="0.3" stroke-width="3"/><path d="M0 600 Q 300 530 600 600 T 1200 600" fill="none" stroke="#7fd08a" stroke-opacity="0.3" stroke-width="3"/><path d="M0 660 Q 300 590 600 660 T 1200 660" fill="none" stroke="#7fd08a" stroke-opacity="0.3" stroke-width="3"/>
+<circle cx="72" cy="96" r="10" fill="#7fd08a"/>
+<text x="96" y="106" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#eef5ee" opacity="0.75">DASHBOARD</text>
+<text y="300" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#eef5ee"><tspan x="72" dy="0">Selite Dashboard</tspan></text>
+<rect x="72" y="560" width="120" height="8" rx="4" fill="#7fd08a"/>
+<text x="72" y="612" font-family="Arial, sans-serif" font-size="25" fill="#eef5ee" opacity="0.7">Siyam Mahdi</text>
+</svg>

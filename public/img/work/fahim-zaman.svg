@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#102a43"/>
+<rect x="820" y="60" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.12"/><rect x="940" y="60" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.21"/><rect x="1060" y="60" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.3"/><rect x="820" y="180" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.39"/><rect x="940" y="180" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.48"/><rect x="1060" y="180" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.57"/><rect x="820" y="300" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.66"/><rect x="940" y="300" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.75"/><rect x="1060" y="300" width="92" height="92" rx="18" fill="#f0b429" fill-opacity="0.84"/>
+<circle cx="72" cy="96" r="10" fill="#f0b429"/>
+<text x="96" y="106" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#fff7e0" opacity="0.75">PORTFOLIO SITE</text>
+<text y="254" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#fff7e0"><tspan x="72" dy="0">Fahim Zaman</tspan><tspan x="72" dy="92">Portfolio</tspan></text>
+<rect x="72" y="560" width="120" height="8" rx="4" fill="#f0b429"/>
+<text x="72" y="612" font-family="Arial, sans-serif" font-size="25" fill="#fff7e0" opacity="0.7">Siyam Mahdi</text>
+</svg>
