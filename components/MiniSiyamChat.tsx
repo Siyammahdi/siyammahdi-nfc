@@ -422,11 +422,11 @@ export function MiniSiyamChat() {
               className="relative size-9 shrink-0"
             >
               <Image
-                src="/img/avatar.jpg"
+                src="/img/mini-siyam.png"
                 alt="Mini Siyam"
                 width={36}
                 height={36}
-                className="size-9 rounded-full object-cover ring-1 ring-line-strong"
+                className="size-9 rounded-full bg-bone object-cover object-top ring-1 ring-line-strong"
               />
               <span aria-hidden className="absolute -bottom-0.5 -right-0.5 flex size-3 items-center justify-center">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/50 motion-reduce:hidden" />
@@ -788,12 +788,12 @@ export function MiniSiyamChat() {
                           <div className="w-6 shrink-0">
                             {showBotAvatar && (
                               <Image
-                                src="/img/avatar.jpg"
+                                src="/img/mini-siyam.png"
                                 alt=""
                                 width={24}
                                 height={24}
                                 aria-hidden
-                                className="size-6 rounded-full object-cover ring-1 ring-line-strong"
+                                className="size-6 rounded-full bg-bone object-cover object-top ring-1 ring-line-strong"
                               />
                             )}
                           </div>
@@ -827,12 +827,12 @@ export function MiniSiyamChat() {
                     >
                       <div className="w-6 shrink-0">
                         <Image
-                          src="/img/avatar.jpg"
+                          src="/img/mini-siyam.png"
                           alt=""
                           width={24}
                           height={24}
                           aria-hidden
-                          className="size-6 rounded-full object-cover ring-1 ring-line-strong"
+                          className="size-6 rounded-full bg-bone object-cover object-top ring-1 ring-line-strong"
                         />
                       </div>
                       <div className="flex items-center gap-1.5 rounded-[1.2rem] rounded-bl-[0.35rem] border border-line bg-white/[0.05] px-4 py-3 backdrop-blur-sm">

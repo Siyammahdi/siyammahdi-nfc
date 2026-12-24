@@ -4,6 +4,7 @@ import { FooterIdentityCard } from "@/components/FooterIdentityCard";
 import { ArrowRight, ArrowUp, LayoutGrid, LinkedIn, Mail } from "@/components/icons";
 import { IdentityCard } from "@/components/IdentityCard";
 import { LiquidButton } from "@/components/LiquidButton";
+import { MiniSiyamAvatar } from "@/components/MiniSiyamAvatar";
 import { MiniSiyamChat } from "@/components/MiniSiyamChat";
 import { QrCode } from "@/components/QrCode";
 import { Reveal } from "@/components/Reveal";
@@ -71,7 +72,7 @@ export default function Home() {
         <main className="pb-20 pt-20 lg:pb-16 lg:pt-24">
           <Section label="About" id="about" immediate>
             <p
-              className="hero-copy-in text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.425rem]"
+              className="hero-copy-in text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.125rem]"
               style={{ animationDelay: "0ms" }}
             >
               <span className="text-bone">Anyone can make software look finished.</span>{" "}
@@ -211,12 +212,15 @@ export default function Home() {
               </div>
 
               <div className="mt-6 border-t border-line pt-5">
-                <h2 className="text-[2rem] font-semibold leading-[1.0] tracking-[-0.045em] text-bone sm:text-[2.3rem]">
-                  Talk to{" "}
-                  <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">
-                    Mini Siyam
-                  </span>
-                </h2>
+                <div className="flex items-end gap-4">
+                  <MiniSiyamAvatar />
+                  <h2 className="pb-2 text-[2rem] font-semibold leading-[1.0] tracking-[-0.045em] text-bone sm:text-[2.3rem]">
+                    Talk to{" "}
+                    <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">
+                      Mini Siyam
+                    </span>
+                  </h2>
+                </div>
                 <p className="mt-2.5 max-w-[36ch] text-[0.9rem] leading-[1.55] text-mute">
                   The real Siyam is probably shipping something. Mini Siyam will take your note and make sure he sees it.
                 </p>
