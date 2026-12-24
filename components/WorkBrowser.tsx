@@ -13,7 +13,7 @@ const pageSize = 9;
 
 export type WorkPreview = Pick<Work,
   "id" | "slug" | "featured" | "name" | "kind" | "teaser" | "stack" | "cover" | "liveUrl" | "codeUrl"
->;
+> & { hasCaseStudy: boolean };
 
 export function WorkBrowser({ projects }: { projects: readonly WorkPreview[] }) {
   const [category, setCategory] = useState<string | null>(null);
@@ -130,6 +130,8 @@ export function WorkBrowser({ projects }: { projects: readonly WorkPreview[] }) 
 
 function ProjectCard({ item, eager }: { item: WorkPreview; eager: boolean }) {
   const caseStudyUrl = `/works/${item.slug}`;
+  const primaryUrl = item.hasCaseStudy ? caseStudyUrl : (item.liveUrl ?? item.codeUrl ?? caseStudyUrl);
+  const primaryExternal = !item.hasCaseStudy;
 
   return (
     <article
@@ -137,9 +139,11 @@ function ProjectCard({ item, eager }: { item: WorkPreview; eager: boolean }) {
       className="group flex h-full min-w-0 flex-col"
     >
       <Link
-        href={caseStudyUrl}
+        href={primaryUrl}
         prefetch={false}
-        aria-label={`${item.name} case study`}
+        target={primaryExternal ? "_blank" : undefined}
+        rel={primaryExternal ? "noopener noreferrer" : undefined}
+        aria-label={item.hasCaseStudy ? `${item.name} case study` : `${item.name} on GitHub`}
         className="relative block aspect-video overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors duration-500 hover:border-signal/40"
       >
         <Image
@@ -161,7 +165,13 @@ function ProjectCard({ item, eager }: { item: WorkPreview; eager: boolean }) {
           id={`${item.id}-title`}
           className="text-xl font-medium leading-[1.2] tracking-[-0.025em] text-bone"
         >
-          <Link href={caseStudyUrl} prefetch={false} className="transition-colors hover:text-signal">
+          <Link
+            href={primaryUrl}
+            prefetch={false}
+            target={primaryExternal ? "_blank" : undefined}
+            rel={primaryExternal ? "noopener noreferrer" : undefined}
+            className="transition-colors hover:text-signal"
+          >
             {item.name}
           </Link>
         </h2>
@@ -176,16 +186,30 @@ function ProjectCard({ item, eager }: { item: WorkPreview; eager: boolean }) {
         </div>
 
         <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
-          <LiquidButton
-            href={caseStudyUrl}
-            prefetch={false}
-            variant="secondary"
-            size="sm"
-            aria-label={`${item.name} case study`}
-          >
-            <span>Case study</span>
-            <ArrowRight size={14} />
-          </LiquidButton>
+          {item.hasCaseStudy ? (
+            <LiquidButton
+              href={caseStudyUrl}
+              prefetch={false}
+              variant="secondary"
+              size="sm"
+              aria-label={`${item.name} case study`}
+            >
+              <span>Case study</span>
+              <ArrowRight size={14} />
+            </LiquidButton>
+          ) : (
+            <LiquidButton
+              href={primaryUrl}
+              variant="secondary"
+              size="sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.name} on GitHub`}
+            >
+              <span>View project</span>
+              <ArrowUpRight size={14} />
+            </LiquidButton>
+          )}
           <ProjectLink href={item.liveUrl} label="Live site" name={item.name} />
           <ProjectLink href={item.codeUrl} label="GitHub" name={item.name} />
         </div>

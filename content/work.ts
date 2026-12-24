@@ -32,6 +32,14 @@ const shot = (src: string, label: string, height = 787): Shot => ({
   label,
 });
 
+// Cover for projects without local screenshots yet: the repo's GitHub card.
+const ghShot = (repo: string, label: string): Shot => ({
+  src: `https://opengraph.githubassets.com/1/Siyammahdi/${repo}`,
+  width: 1200,
+  height: 600,
+  label,
+});
+
 export const work: readonly Work[] = [
   {
     id: "an-nahda-academy",
@@ -119,5 +127,118 @@ export const work: readonly Work[] = [
     ],
     liveUrl: "https://nest-mart-livid.vercel.app",
     codeUrl: "https://github.com/Siyammahdi/nest-mart",
+  },
+
+  {
+    id: "mettalix",
+    slug: "mettalix",
+    name: "mettaliX",
+    kind: "Commerce",
+    timeline: "Client project",
+    teaser: "A metal atelier storefront for furniture, lighting and homeware built to outlast trends.",
+    problem:
+      "Forged metal pieces deserve better than a generic shop template. The brand needed a store that feels as crafted as the work.",
+    built:
+      "A Next.js storefront with product management, authentication and an admin side the team can run without a developer.",
+    stack: ["Next.js", "TypeScript", "Prisma", "NextAuth", "Tailwind", "Framer Motion"],
+    cover: ghShot("mettalix", "Storefront"),
+    shots: [ghShot("mettalix", "Storefront")],
+    codeUrl: "https://github.com/Siyammahdi/mettalix",
+  },
+  {
+    id: "obohiti-media",
+    slug: "obohiti-media",
+    name: "Obohiti Media",
+    kind: "Platform",
+    timeline: "Personal project",
+    teaser: "Ebooks, blogs and videos gathered into one reading platform.",
+    problem:
+      "Good Bangla content is scattered across platforms. Readers needed one calm place to discover and read.",
+    built:
+      "A publishing platform with a rich text editor, ebook and blog management, and a reading experience that stays out of the way.",
+    stack: ["Next.js", "TypeScript", "Tiptap", "Tailwind", "Radix UI"],
+    cover: ghShot("obohiti-media", "Reading platform"),
+    shots: [ghShot("obohiti-media", "Reading platform")],
+    codeUrl: "https://github.com/Siyammahdi/obohiti-media",
+  },
+  {
+    id: "selite-dashboard",
+    slug: "selite-dashboard",
+    name: "Selite Dashboard",
+    kind: "Dashboard",
+    timeline: "Client project",
+    teaser: "The admin dashboard behind the Selite Lifestyle ecommerce store.",
+    problem:
+      "Running a store from scattered spreadsheets slows every decision down.",
+    built:
+      "A full admin dashboard for products, orders and store operations, with authentication and a typed database layer.",
+    stack: ["Next.js", "TypeScript", "Drizzle ORM", "MySQL", "Tailwind"],
+    cover: ghShot("selite-dashboard", "Admin dashboard"),
+    shots: [ghShot("selite-dashboard", "Admin dashboard")],
+    codeUrl: "https://github.com/Siyammahdi/selite-dashboard",
+  },
+  {
+    id: "wenexus-booking",
+    slug: "wenexus-booking",
+    name: "WeNexus Booking",
+    kind: "Platform",
+    timeline: "Engineering project",
+    teaser: "Event booking that can never oversell, even under load.",
+    problem:
+      "When many people book the same event at once, naive systems oversell seats and break trust.",
+    built:
+      "A NestJS API that processes bookings asynchronously through a Redis queue, guaranteeing no event is ever overbooked, with a React dashboard and tests around the booking logic.",
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Redis", "BullMQ", "React", "Docker"],
+    cover: ghShot("wenexus-booking", "Booking dashboard"),
+    shots: [ghShot("wenexus-booking", "Booking dashboard")],
+    codeUrl: "https://github.com/Siyammahdi/wenexus-booking",
+  },
+  {
+    id: "chinamati",
+    slug: "chinamati",
+    name: "Chinamati",
+    kind: "Commerce",
+    timeline: "Client project",
+    teaser: "A gadget shop with smooth browsing and a backend the team controls.",
+    problem:
+      "A gadget store lives or dies on how fast customers find what they came for.",
+    built:
+      "A React storefront with category browsing and product pages, backed by Supabase for data and storage.",
+    stack: ["React", "TypeScript", "Supabase", "Tailwind", "Swiper"],
+    cover: ghShot("chinamati", "Gadget storefront"),
+    shots: [ghShot("chinamati", "Gadget storefront")],
+    codeUrl: "https://github.com/Siyammahdi/chinamati",
+  },
+  {
+    id: "digiskyp",
+    slug: "digiskyp",
+    name: "Digiskyp",
+    kind: "Agency site",
+    timeline: "Client project",
+    teaser: "A design agency site that has to look as good as the work it sells.",
+    problem:
+      "An agency portfolio is judged in seconds. It needed polish without slowing down.",
+    built:
+      "A fast Next.js marketing site with careful typography, motion and SEO-ready metadata.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Radix UI"],
+    cover: ghShot("digiskyp-portfolio", "Agency homepage"),
+    shots: [ghShot("digiskyp-portfolio", "Agency homepage")],
+    codeUrl: "https://github.com/Siyammahdi/digiskyp-portfolio",
+  },
+  {
+    id: "jeysol",
+    slug: "jeysol",
+    name: "JeySol",
+    kind: "Agency site",
+    timeline: "Client project",
+    teaser: "A software company landing page built to turn visitors into conversations.",
+    problem:
+      "Software services are hard to explain quickly. The page had to make the offer clear at a glance.",
+    built:
+      "An animated Next.js landing page presenting services, process and contact paths with a confident, modern feel.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
+    cover: ghShot("jeysol-landing", "Landing page"),
+    shots: [ghShot("jeysol-landing", "Landing page")],
+    codeUrl: "https://github.com/Siyammahdi/jeysol-landing",
   },
 ];

@@ -3,6 +3,7 @@ import { ArrowLeft } from "@/components/icons";
 import { LiquidButton } from "@/components/LiquidButton";
 import { WorkBrowser } from "@/components/WorkBrowser";
 import { profile } from "@/content/profile";
+import { caseStudies } from "@/content/caseStudies";
 import { work } from "@/content/work";
 
 const title = `Work · ${profile.name}`;
@@ -17,8 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default function WorksPage() {
+  const caseStudySlugs = new Set(caseStudies.map((item) => item.work.slug));
   const projects = work.map(({ id, slug, featured, name, kind, teaser, stack, cover, liveUrl, codeUrl }) => ({
     id, slug, featured, name, kind, teaser, stack, cover, liveUrl, codeUrl,
+    hasCaseStudy: caseStudySlugs.has(slug),
   }));
 
   return (
