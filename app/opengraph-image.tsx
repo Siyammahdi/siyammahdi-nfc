@@ -41,9 +41,9 @@ export default async function OpengraphImage() {
           }}
         />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#9a968c", letterSpacing: 3 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#9a968c" }}>
             <div style={{ width: 12, height: 12, borderRadius: 99, background: "#ff5a1f" }} />
-            {profile.cardId} · {profile.city.toUpperCase()}
+            {profile.city}, {profile.country}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 132, fontWeight: 700, lineHeight: 0.88, letterSpacing: -6, display: "flex", flexDirection: "column" }}>

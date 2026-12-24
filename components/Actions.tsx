@@ -15,56 +15,66 @@ import {
   UserPlus,
   WhatsApp,
 } from "./icons";
+import { LiquidButton } from "./LiquidButton";
 
 export function SaveContactButton({ compact = false }: { compact?: boolean }) {
   const [saved, setSaved] = useState(false);
 
   return (
-    <motion.a
+    <LiquidButton
       href="/contact.vcf"
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      variant="primary"
+      size={compact ? "md" : "lg"}
       onClick={() => {
         haptic(12);
         setSaved(true);
         toast("Contact card opened");
         window.setTimeout(() => setSaved(false), 2600);
       }}
-      className={`group relative flex items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-bone font-medium text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.12)] ${
-        compact ? "h-12 flex-1 px-4 text-[0.9375rem]" : "h-14 w-full text-base"
-      }`}
+      className={compact ? "min-h-11 flex-1" : "w-full"}
     >
-      <span className="absolute inset-0 -translate-x-full bg-[linear-gradient(100deg,transparent,rgb(255_255_255/0.6),transparent)] transition-transform duration-700 ease-out group-hover:translate-x-full" />
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={saved ? "saved" : "idle"}
-          initial={{ y: 18, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -18, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 420, damping: 30 }}
-          className="relative flex items-center gap-2.5"
-        >
-          {saved ? <Check size={19} strokeWidth={2} /> : <UserPlus size={19} />}
-          {saved ? "Opening contacts" : "Save my contact"}
-        </motion.span>
-      </AnimatePresence>
-    </motion.a>
+      <span className="relative inline-flex items-center overflow-hidden py-0.5">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={saved ? "saved" : "idle"}
+            initial={{ y: 16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -16, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            className="inline-flex items-center gap-2"
+          >
+            {saved ? <Check size={18} strokeWidth={2} /> : <UserPlus size={18} />}
+            <span>{saved ? "Opening contacts" : "Save my contact"}</span>
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </LiquidButton>
   );
 }
 
-function Tile({ href, label, icon, external }: { href: string; label: string; icon: ReactNode; external?: boolean }) {
+function ContactPill({
+  href,
+  label,
+  icon,
+  external,
+}: {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  external?: boolean;
+}) {
   return (
-    <motion.a
+    <LiquidButton
       href={href}
+      variant="secondary"
+      size="md"
       onClick={() => haptic()}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 500, damping: 28 }}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group flex h-[4.25rem] flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-ink-2 text-[0.8125rem] text-bone/80 transition-colors hover:border-line-strong hover:bg-ink-3 hover:text-bone"
+      className="w-full gap-1.5 px-2 text-[0.8125rem] sm:gap-2 sm:text-[0.875rem]"
     >
-      <span className="text-bone transition-transform duration-300 ease-out group-hover:-translate-y-0.5">{icon}</span>
-      {label}
-    </motion.a>
+      {icon}
+      <span>{label}</span>
+    </LiquidButton>
   );
 }
 
@@ -72,12 +82,12 @@ export function PrimaryActions() {
   return (
     <div id="primary-actions" className="space-y-2.5">
       <SaveContactButton />
-      <div className="grid grid-cols-3 gap-2.5">
-        <Tile href={contact.whatsapp} label="WhatsApp" icon={<WhatsApp size={19} />} external />
-        <Tile href={`tel:${contact.phone}`} label="Call" icon={<Phone size={18} />} />
-        <Tile href={`mailto:${contact.email}`} label="Email" icon={<Mail size={18} />} />
+      <div className="grid grid-cols-3 gap-2">
+        <ContactPill href={contact.whatsapp} label="WhatsApp" icon={<WhatsApp size={15} />} external />
+        <ContactPill href={`tel:${contact.phone}`} label="Call" icon={<Phone size={15} />} />
+        <ContactPill href={`mailto:${contact.email}`} label="Email" icon={<Mail size={15} />} />
       </div>
-      <div className="flex items-center justify-center pt-2">
+      <div className="flex flex-wrap items-center justify-center gap-1 pt-1.5">
         <SocialLink href={contact.github} icon={<GitHub size={15} />} label="GitHub" />
         <SocialLink href={contact.linkedin} icon={<LinkedIn size={15} />} label="LinkedIn" />
         <SocialLink href={contact.resume} icon={<FileText size={15} />} label="Résumé" />
@@ -88,15 +98,17 @@ export function PrimaryActions() {
 
 function SocialLink({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
   return (
-    <a
+    <LiquidButton
       href={href}
+      variant="ghost"
+      size="sm"
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm text-mute transition-colors hover:bg-ink-2 hover:text-bone sm:px-3"
+      onClick={() => haptic()}
     >
       {icon}
-      {label}
-      <ArrowUpRight size={13} className="opacity-50 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px group-hover:opacity-100" />
-    </a>
+      <span>{label}</span>
+      <ArrowUpRight size={13} className="opacity-70" />
+    </LiquidButton>
   );
 }

@@ -36,9 +36,9 @@ export function Toaster() {
             animate={{ y: 0, opacity: 1, scale: 1, filter: "blur(0px)" }}
             exit={{ y: -8, opacity: 0, scale: 0.96, filter: "blur(4px)" }}
             transition={{ type: "spring", stiffness: 460, damping: 32 }}
-            className="flex items-center gap-2 rounded-full bg-bone py-2 pl-2.5 pr-4 text-sm font-medium text-ink shadow-[0_12px_40px_-8px_rgb(0_0_0/0.7)]"
+            className="flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#f5f1e8_0%,var(--color-bone)_65%,#dfd9cd_100%)] py-2 pl-2.5 pr-4 text-sm font-medium text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),inset_0_-2px_6px_rgb(0_0_0/0.12),0_12px_40px_-8px_rgb(0_0_0/0.7)]"
           >
-            <span className="grid size-5 place-items-center rounded-full bg-signal text-ink">
+            <span className="pill-signal grid size-5 place-items-center rounded-full">
               <Check size={13} strokeWidth={2.4} />
             </span>
             {item.message}

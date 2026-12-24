@@ -44,7 +44,6 @@ export function Layers() {
                 >
                   {layer.name}
                 </h3>
-                <span className="label shrink-0 text-dim">{`0${i + 1}`}</span>
               </div>
               <p className="mt-1 text-[0.9375rem] text-mute">{layer.line}</p>
               {layer.tools.length > 0 && (
@@ -52,7 +51,7 @@ export function Layers() {
                 {layer.tools.map((tool, t) => (
                   <li
                     key={tool}
-                    className={`rounded-md border px-2 py-[0.3125rem] font-mono text-[0.6875rem] tracking-wide transition-all duration-500 ${
+                    className={`rounded-md border px-2 py-[0.3125rem] text-[0.6875rem] tracking-wide transition-all duration-500 ${
                       on ? "border-line-strong text-bone/85" : "border-line text-dim"
                     }`}
                     style={{ transitionDelay: on ? `${t * 45}ms` : "0ms" }}

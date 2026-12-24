@@ -7,9 +7,11 @@ export type Shot = {
 
 export type Work = {
   id: string;
+  slug: string;
+  featured?: boolean;
+  showOnHome?: boolean;
   name: string;
   kind: string;
-  year: string;
   timeline: string;
   client?: string;
   teaser: string;
@@ -33,9 +35,11 @@ const shot = (src: string, label: string, height = 787): Shot => ({
 export const work: readonly Work[] = [
   {
     id: "an-nahda-academy",
+    slug: "an-nahda-academy",
+    showOnHome: true,
+    featured: true,
     name: "An Nahda Academy",
     kind: "Platform",
-    year: "2025",
     timeline: "6 weeks",
     teaser: "The system behind an academy's enrollment, fees and student records.",
     problem:
@@ -54,9 +58,11 @@ export const work: readonly Work[] = [
   },
   {
     id: "machine-rental-erp",
+    slug: "garment-machine-rental-erp",
+    showOnHome: true,
+    featured: true,
     name: "Machine Rental ERP",
     kind: "ERP",
-    year: "2025",
     timeline: "10 weeks",
     client: "Sewing Tech International",
     teaser: "Every rental machine, every factory, every due payment, in one system.",
@@ -74,9 +80,10 @@ export const work: readonly Work[] = [
   },
   {
     id: "nahda-shop",
+    slug: "nahda-shop",
+    showOnHome: true,
     name: "Nahda Shop",
     kind: "Commerce",
-    year: "2025",
     timeline: "5 weeks",
     teaser: "A fashion store that is easy to shop, and easy to run.",
     problem:
@@ -94,9 +101,10 @@ export const work: readonly Work[] = [
   },
   {
     id: "nest-mart",
-    name: "Nest Mart",
+    slug: "nest-mart-grocery",
+    showOnHome: true,
+    name: "Nest Mart & Grocery",
     kind: "Commerce",
-    year: "2024",
     timeline: "4 weeks",
     teaser: "Grocery shopping for customers, control for the team.",
     problem:

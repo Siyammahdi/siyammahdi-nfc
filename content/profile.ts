@@ -16,9 +16,7 @@ export const profile = {
   title: "Full-Stack Engineer",
   city: "Dhaka",
   country: "Bangladesh",
-  coords: "23.81°N 90.41°E",
   timezone: "Asia/Dhaka",
-  cardId: "SM/001",
   availability: "Full-Stack Developer at Techwitpro",
   summary:
     "Full-stack developer in Dhaka. I build software that holds up after launch, and adapt to any stack the project needs.",
@@ -36,7 +34,7 @@ export const contact = {
 } as const;
 
 export const facts = [
-  { label: "Now", value: "Full-Stack Developer", detail: "Techwitpro, Dhaka" },
+  { label: "Currently", value: "Full-Stack Developer", detail: "Techwitpro, Dhaka" },
   { label: "Experience", value: "2+ years", detail: "Production web development" },
   { label: "Location", value: "Dhaka, Bangladesh", detail: "GMT+6, remote" },
 ] as const;
@@ -91,20 +89,35 @@ export const layers: readonly Layer[] = [
 export const path = [
   {
     id: "techwitpro",
-    when: "Now",
+    kind: "Experience",
+    stamp: "Active",
+    when: "Currently",
     role: "Full-Stack Developer",
     place: "Techwitpro",
     note: "Client and internal products, owned from planning to deployment.",
   },
   {
     id: "uqidev",
+    kind: "Experience",
+    stamp: "Completed",
     when: "Feb 2024 – Jan 2025",
     role: "Web Developer",
     place: "UQIDEV, Remote",
     note: "Frontend work on client projects, learning production standards.",
   },
   {
+    id: "programming-hero",
+    kind: "Training",
+    stamp: "Completed",
+    when: "Coursework",
+    role: "Web Development",
+    place: "Programming Hero",
+    note: "Structured full-stack web development training focused on real builds.",
+  },
+  {
     id: "study",
+    kind: "Education",
+    stamp: "In Progress",
     when: "Ongoing",
     role: "Diploma in CST",
     place: "Habiganj Polytechnic Institute",

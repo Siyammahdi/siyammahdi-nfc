@@ -6,6 +6,7 @@ import { contact } from "@/content/profile";
 import { haptic } from "@/lib/feedback";
 import { SaveContactButton } from "./Actions";
 import { Mail, WhatsApp } from "./icons";
+import { LiquidButton } from "./LiquidButton";
 
 /** Mobile-only: keeps the two things a visitor came for one thumb away. */
 export function StickyDock() {
@@ -37,13 +38,13 @@ export function StickyDock() {
           transition={{ type: "spring", stiffness: 380, damping: 34 }}
           className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
         >
-          <div className="mx-auto flex max-w-md items-center gap-2 rounded-[1.375rem] border border-line-strong bg-ink-2/80 p-1.5 shadow-[0_20px_50px_-10px_rgb(0_0_0/0.8)] backdrop-blur-xl">
+          <div className="pill mx-auto flex max-w-md items-center gap-1.5 rounded-full bg-ink-2/75 p-1.5 shadow-[0_20px_50px_-10px_rgb(0_0_0/0.8)] backdrop-blur-xl">
             <SaveContactButton compact />
             <DockIcon href={contact.whatsapp} label="WhatsApp" external>
-              <WhatsApp size={20} />
+              <WhatsApp size={19} />
             </DockIcon>
             <DockIcon href={`mailto:${contact.email}`} label="Email">
-              <Mail size={20} />
+              <Mail size={19} />
             </DockIcon>
           </div>
         </motion.div>
@@ -64,15 +65,16 @@ function DockIcon({
   children: React.ReactNode;
 }) {
   return (
-    <motion.a
+    <LiquidButton
       href={href}
+      variant="ghost"
+      size="icon"
       aria-label={label}
       onClick={() => haptic()}
-      whileTap={{ scale: 0.9 }}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink-3 text-bone"
+      className="size-11 text-bone/85"
     >
       {children}
-    </motion.a>
+    </LiquidButton>
   );
 }
