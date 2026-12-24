@@ -71,7 +71,7 @@ export default function Home() {
         <main className="pb-20 pt-20 lg:pb-16 lg:pt-24">
           <Section label="About" id="about" immediate>
             <p
-              className="hero-copy-in text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.125rem]"
+              className="hero-copy-in text-[1.625rem] leading-[1.28] tracking-[-0.025em] text-bone/45 sm:text-[2.425rem]"
               style={{ animationDelay: "0ms" }}
             >
               <span className="text-bone">Anyone can make software look finished.</span>{" "}

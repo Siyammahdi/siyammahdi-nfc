@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { profile, siteUrl } from "@/content/profile";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./design-system.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const instrument = Instrument_Serif({
