@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ComponentPropsWithoutRef,
@@ -132,10 +133,11 @@ export function LiquidButton({
   children,
   ...rest
 }: LiquidButtonProps) {
-  const uid = useId().replace(/:/g, "");
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [hovered, setHovered] = useState(false);
   const [pressed, setPressed] = useState(false);
-  const [waveActive, setWaveActive] = useState(false);
+  const [waveBox, setWaveBox] = useState<{ w: number; h: number; d: string } | null>(null);
+  const waveActive = waveBox !== null;
   const [onLight, setOnLight] = useState(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -239,9 +241,10 @@ export function LiquidButton({
       sheenUseRef.current.setAttribute("opacity", (s.fill * 0.9).toFixed(3));
     }
 
-    // Ghost water bead fades in/out smoothly with fill.
-    if (variant === "ghost" && baseUseRef.current && rimUseRef.current) {
-      const alpha = Math.max(0, Math.min(1, s.fill));
+    // Ghost water bead fades in/out with fill; solid/glass variants MUST stay opaque
+    // (fixes vanishing tab button when switching variant from "ghost" -> "primary" mid-wave).
+    if (baseUseRef.current && rimUseRef.current) {
+      const alpha = variant === "ghost" ? Math.max(0, Math.min(1, s.fill)) : 1;
       baseUseRef.current.setAttribute("opacity", alpha.toFixed(3));
       rimUseRef.current.setAttribute("opacity", alpha.toFixed(3));
     }
@@ -325,7 +328,7 @@ export function LiquidButton({
         s.cy = 0;
         if (contentRef.current) contentRef.current.style.transform = "";
         rafRef.current = null;
-        setWaveActive(false);
+        setWaveBox(null);
         return;
       }
 
@@ -335,22 +338,26 @@ export function LiquidButton({
     rafRef.current = window.requestAnimationFrame(tick);
   }, [renderFrame]);
 
-  // Size the SVG synchronously whenever wave mode activates.
-  useEffect(() => {
+  // Synchronize SVG attributes before browser paint on activation AND on variant switch
+  // (prevents first-hover blink at wrong position and ghost -> primary opacity staleness).
+  useLayoutEffect(() => {
     if (!waveActive || !svgRef.current) return;
-    const s = sim.current;
-    const svgW = s.w + PAD * 2;
-    const svgH = s.h + PAD * 2;
-    svgRef.current.setAttribute("viewBox", `0 0 ${svgW} ${svgH}`);
-    svgRef.current.style.width = `${svgW}px`;
-    svgRef.current.style.height = `${svgH}px`;
-    svgRef.current.style.left = `-${PAD}px`;
-    svgRef.current.style.top = `-${PAD}px`;
     renderFrame();
     startLoop();
-  }, [waveActive, renderFrame, startLoop]);
+  }, [waveActive, variant, renderFrame, startLoop]);
 
   useEffect(() => stopLoop, [stopLoop]);
+
+  const activateWave = () => {
+    const s = sim.current;
+    if (!s.pts.length || s.w <= 0 || s.h <= 0) return;
+    const d = buildWaterPath(s.pts, s.disp);
+    setWaveBox((prev) =>
+      prev && Math.abs(prev.w - s.w) < 0.5 && Math.abs(prev.h - s.h) < 0.5
+        ? prev
+        : { w: s.w, h: s.h, d },
+    );
+  };
 
   const ensureGeometry = (el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
@@ -381,7 +388,7 @@ export function LiquidButton({
     const rad = Math.min(34, Math.max(18, Math.min(rect.width, rect.height) * 0.65));
     impulseAt(x, y, variant === "ghost" ? -2.6 : -3.4, rad, true);
     setHovered(true);
-    setWaveActive(true);
+    activateWave();
     startLoop();
   };
 
@@ -460,7 +467,7 @@ export function LiquidButton({
     s.ripMax = Math.max(rect.width, rect.height) * 0.92;
     s.ripAlpha = variant === "primary" ? 0.28 : 0.42;
     setPressed(true);
-    setWaveActive(true);
+    activateWave();
     startLoop();
   };
 
@@ -497,7 +504,7 @@ export function LiquidButton({
       s.ripAlpha = 0.35;
       impulseAt(rect.width / 2, 0, -2.5, 28, true);
       impulseAt(rect.width / 2, rect.height, -2.5, 28, true);
-      setWaveActive(true);
+      activateWave();
       startLoop();
     }
   };
@@ -521,10 +528,21 @@ export function LiquidButton({
   const rimId = `wr-${uid}`;
   const clipId = `wc-${uid}`;
 
-  const waterSvg = waveActive && !disabled && (
-    <svg ref={svgRef} aria-hidden className="water-svg">
+  const waterSvg = waveBox && !disabled && (
+    <svg
+      ref={svgRef}
+      aria-hidden
+      className="water-svg"
+      viewBox={`0 0 ${waveBox.w + PAD * 2} ${waveBox.h + PAD * 2}`}
+      style={{
+        width: `${waveBox.w + PAD * 2}px`,
+        height: `${waveBox.h + PAD * 2}px`,
+        left: `-${PAD}px`,
+        top: `-${PAD}px`,
+      }}
+    >
       <defs>
-        <path ref={shapeRef} id={shapeId} d="" />
+        <path ref={shapeRef} id={shapeId} d={waveBox.d} />
         <clipPath id={clipId}>
           <use href={`#${shapeId}`} />
         </clipPath>

@@ -901,9 +901,11 @@ function N8nFlowCanvas({ steps }: { steps: readonly FlowStep[] }) {
     });
   }, [progress, reduce, steps.length]);
 
-  // Split 5 nodes into a true 2D n8n staggered serpentine graph (3 top -> curved drop -> 2 bottom centered)
+  // Split nodes into a clean 2D n8n staggered serpentine graph (3 top -> curved drop -> 1 or 2 bottom centered)
   const topRow = steps.slice(0, 3);
   const bottomRow = steps.slice(3);
+  const dropTargetX = bottomRow.length === 1 ? 500 : 325;
+  const dropPath = `M 833 0 C 833 32, ${dropTargetX} 22, ${dropTargetX} 56`;
 
   return (
     <div
@@ -959,13 +961,13 @@ function N8nFlowCanvas({ steps }: { steps: readonly FlowStep[] }) {
                 className="absolute inset-0 h-full w-full overflow-visible"
               >
                 <path
-                  d="M 833 0 C 833 32, 325 22, 325 56"
+                  d={dropPath}
                   fill="none"
                   stroke="rgba(236,232,223,0.14)"
                   strokeWidth="2"
                 />
                 <motion.path
-                  d="M 833 0 C 833 32, 325 22, 325 56"
+                  d={dropPath}
                   fill="none"
                   stroke="#ff5a1f"
                   strokeWidth="2"
@@ -975,7 +977,13 @@ function N8nFlowCanvas({ steps }: { steps: readonly FlowStep[] }) {
             </div>
 
             {/* Bottom row nodes centered */}
-            <div className="relative z-10 mx-auto grid max-w-[70%] grid-cols-2 gap-10">
+            <div
+              className={`relative z-10 mx-auto grid gap-10 ${
+                bottomRow.length === 1
+                  ? "max-w-[34%] grid-cols-1"
+                  : "max-w-[70%] grid-cols-2"
+              }`}
+            >
               {bottomRow.map((step, j) => {
                 const idx = topRow.length + j;
                 return (
