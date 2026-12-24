@@ -142,15 +142,22 @@ export function LiquidButton({
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const shapeRef = useRef<SVGPathElement | null>(null);
-  const baseUseRef = useRef<SVGUseElement | null>(null);
-  const fillUseRef = useRef<SVGUseElement | null>(null);
-  const rimUseRef = useRef<SVGUseElement | null>(null);
+  const glassBaseUseRef = useRef<SVGUseElement | null>(null);
+  const orangeBaseUseRef = useRef<SVGUseElement | null>(null);
+  const boneFillUseRef = useRef<SVGUseElement | null>(null);
+  const orangeFillUseRef = useRef<SVGUseElement | null>(null);
+  const glassRimUseRef = useRef<SVGUseElement | null>(null);
+  const orangeRimUseRef = useRef<SVGUseElement | null>(null);
   const sheenUseRef = useRef<SVGUseElement | null>(null);
   const rippleRef = useRef<SVGCircleElement | null>(null);
-  const fillGradRef = useRef<SVGRadialGradientElement | null>(null);
+  const boneFillGradRef = useRef<SVGRadialGradientElement | null>(null);
+  const orangeFillGradRef = useRef<SVGRadialGradientElement | null>(null);
   const sheenGradRef = useRef<SVGRadialGradientElement | null>(null);
   const contentRef = useRef<HTMLSpanElement | null>(null);
   const rafRef = useRef<number | null>(null);
+  const variantRef = useRef<ButtonVariant>(variant);
+  const prevVariantRef = useRef<ButtonVariant>(variant);
+  const holdFillRef = useRef(false);
 
   const sim = useRef({
     w: 120,
@@ -170,6 +177,15 @@ export function LiquidButton({
     // inner color fill 0..1
     fill: 0,
     tFill: 0,
+    // smooth variant pour transition (ghost/secondary <-> primary orange)
+    orange: variant === "primary" ? 1 : 0,
+    pouring: false,
+    draining: false,
+    pour: 0,
+    pourStart: 0,
+    pourFrom: variant === "primary" ? 1 : 0,
+    ox: 60,
+    oy: 22,
     // subtle content float
     cx: 0,
     cy: 0,
@@ -221,32 +237,93 @@ export function LiquidButton({
     const svg = svgRef.current;
     if (!svg || !s.pts.length) return;
 
-    // One atomic DOM write updates clip, base body, fill pour, sheen, and glossy rim.
+    // One atomic DOM write updates clip, static base layers, liquid pours, sheen, and rims.
+    // All gradient IDs stay constant for the SVG's lifetime, eliminating browser paint-cache flicker.
     shapeRef.current?.setAttribute("d", buildWaterPath(s.pts, s.disp));
 
-    // Move inner liquid radial gradient smoothly behind cursor.
-    if (fillUseRef.current && fillGradRef.current) {
-      const radius = Math.max(s.w, s.h) * (0.28 + s.fill * 1.15);
-      fillGradRef.current.setAttribute("cx", `${(s.bx + PAD).toFixed(1)}`);
-      fillGradRef.current.setAttribute("cy", `${(s.by + PAD).toFixed(1)}`);
-      fillGradRef.current.setAttribute("r", `${radius.toFixed(1)}`);
-      fillUseRef.current.setAttribute("opacity", Math.min(1, s.fill * 1.35).toFixed(3));
+    const v = variantRef.current;
+    const ease = s.pouring || s.draining ? 1 - Math.pow(1 - Math.min(1, s.pour), 3) : 1;
+    const orange = s.pouring
+      ? s.pourFrom + (1 - s.pourFrom) * ease
+      : s.draining
+        ? s.pourFrom * (1 - ease)
+        : v === "primary"
+          ? 1
+          : 0;
+    s.orange = orange;
+
+    // Base glass & base orange silhouettes cross-fade seamlessly with zero invisible gap.
+    const glassAlpha =
+      v === "secondary"
+        ? s.pouring || s.draining
+          ? Math.max(0, 1 - orange)
+          : 1
+        : v === "primary"
+          ? s.pouring
+            ? Math.max(0, 1 - orange)
+            : 0
+          : s.draining
+            ? Math.max(s.fill, 0)
+            : Math.max(0, Math.min(1, s.fill));
+
+    const orangeBaseAlpha = s.pouring ? Math.pow(orange, 1.35) : s.draining ? orange : v === "primary" ? 1 : 0;
+    const orangeRimAlpha = s.pouring || s.draining ? orange : v === "primary" ? 1 : 0;
+    const glassRimAlpha = glassAlpha;
+
+    glassBaseUseRef.current?.setAttribute("opacity", glassAlpha.toFixed(3));
+    orangeBaseUseRef.current?.setAttribute("opacity", orangeBaseAlpha.toFixed(3));
+    glassRimUseRef.current?.setAttribute("opacity", glassRimAlpha.toFixed(3));
+    orangeRimUseRef.current?.setAttribute("opacity", orangeRimAlpha.toFixed(3));
+
+    // Primary hover bone-white liquid glide (suppressed while pouring so newly activated tab stays orange).
+    if (boneFillUseRef.current && boneFillGradRef.current) {
+      if (v === "primary" && !s.pouring && s.fill > 0.005) {
+        const radius = Math.max(s.w, s.h) * (0.28 + s.fill * 1.15);
+        boneFillGradRef.current.setAttribute("cx", `${(s.bx + PAD).toFixed(1)}`);
+        boneFillGradRef.current.setAttribute("cy", `${(s.by + PAD).toFixed(1)}`);
+        boneFillGradRef.current.setAttribute("r", `${radius.toFixed(1)}`);
+        boneFillUseRef.current.setAttribute("opacity", Math.min(1, s.fill * 1.35).toFixed(3));
+      } else {
+        boneFillUseRef.current.setAttribute("opacity", "0");
+      }
     }
 
-    // Specular wet sheen rides softly inside the moving water surface.
+    // Orange liquid radial gradient: serves BOTH click-pour activation (ghost/secondary -> primary)
+    // AND cursor-following hover liquid on secondary pills.
+    if (orangeFillUseRef.current && orangeFillGradRef.current) {
+      if (s.pouring) {
+        const radius = Math.max(s.w, s.h) * (0.22 + ease * 1.36);
+        orangeFillGradRef.current.setAttribute("cx", `${(s.ox + PAD).toFixed(1)}`);
+        orangeFillGradRef.current.setAttribute("cy", `${(s.oy + PAD).toFixed(1)}`);
+        orangeFillGradRef.current.setAttribute("r", `${radius.toFixed(1)}`);
+        orangeFillUseRef.current.setAttribute("opacity", Math.min(1, ease * 1.55).toFixed(3));
+      } else if (v === "secondary" && !s.draining && s.fill > 0.005) {
+        const radius = Math.max(s.w, s.h) * (0.28 + s.fill * 1.15);
+        orangeFillGradRef.current.setAttribute("cx", `${(s.bx + PAD).toFixed(1)}`);
+        orangeFillGradRef.current.setAttribute("cy", `${(s.by + PAD).toFixed(1)}`);
+        orangeFillGradRef.current.setAttribute("r", `${radius.toFixed(1)}`);
+        orangeFillUseRef.current.setAttribute("opacity", Math.min(1, s.fill * 1.35).toFixed(3));
+      } else {
+        orangeFillUseRef.current.setAttribute("opacity", "0");
+      }
+    }
+
+    // Wet specular meniscus highlight glides softly with the pour wave or hover fill.
     if (sheenGradRef.current && sheenUseRef.current) {
-      sheenGradRef.current.setAttribute("cx", `${(s.bx + PAD).toFixed(1)}`);
-      sheenGradRef.current.setAttribute("cy", `${(s.by + PAD - s.h * 0.12).toFixed(1)}`);
-      sheenGradRef.current.setAttribute("r", `${Math.max(46, s.w * 0.42).toFixed(1)}`);
-      sheenUseRef.current.setAttribute("opacity", (s.fill * 0.9).toFixed(3));
-    }
-
-    // Ghost water bead fades in/out with fill; solid/glass variants MUST stay opaque
-    // (fixes vanishing tab button when switching variant from "ghost" -> "primary" mid-wave).
-    if (baseUseRef.current && rimUseRef.current) {
-      const alpha = variant === "ghost" ? Math.max(0, Math.min(1, s.fill)) : 1;
-      baseUseRef.current.setAttribute("opacity", alpha.toFixed(3));
-      rimUseRef.current.setAttribute("opacity", alpha.toFixed(3));
+      if (s.pouring) {
+        const crest = Math.sin(Math.min(1, s.pour) * Math.PI) * 0.65;
+        sheenGradRef.current.setAttribute("cx", `${(s.ox + PAD).toFixed(1)}`);
+        sheenGradRef.current.setAttribute("cy", `${(s.oy + PAD - s.h * 0.1).toFixed(1)}`);
+        sheenGradRef.current.setAttribute("r", `${Math.max(48, s.w * (0.28 + ease * 0.42)).toFixed(1)}`);
+        sheenUseRef.current.setAttribute("opacity", crest.toFixed(3));
+      } else if (s.fill > 0.005 && v !== "ghost") {
+        sheenGradRef.current.setAttribute("cx", `${(s.bx + PAD).toFixed(1)}`);
+        sheenGradRef.current.setAttribute("cy", `${(s.by + PAD - s.h * 0.12).toFixed(1)}`);
+        sheenGradRef.current.setAttribute("r", `${Math.max(46, s.w * 0.42).toFixed(1)}`);
+        sheenUseRef.current.setAttribute("opacity", (s.fill * 0.9).toFixed(3));
+      } else {
+        sheenUseRef.current.setAttribute("opacity", "0");
+      }
     }
 
     // Gentle internal click meniscus ripple.
@@ -264,7 +341,7 @@ export function LiquidButton({
     if (contentRef.current) {
       contentRef.current.style.transform = `translate3d(${s.cx.toFixed(2)}px, ${s.cy.toFixed(2)}px, 0)`;
     }
-  }, [variant]);
+  }, []);
 
   const startLoop = useCallback(() => {
     if (rafRef.current !== null || prefersReducedMotion()) return;
@@ -294,7 +371,7 @@ export function LiquidButton({
       // Soft cursor tracking for inner water light & subtle content glide.
       s.bx += (s.tx - s.bx) * 0.14;
       s.by += (s.ty - s.by) * 0.14;
-      const tFill = s.hovered || s.pressed ? 1 : 0;
+      const tFill = !holdFillRef.current && (s.hovered || s.pressed) ? 1 : 0;
       s.tFill = tFill;
       s.fill += (tFill - s.fill) * (tFill > s.fill ? 0.13 : 0.085);
 
@@ -302,6 +379,20 @@ export function LiquidButton({
       const tcy = s.hovered ? ((s.ty / Math.max(1, s.h)) * 2 - 1) * 1.8 : 0;
       s.cx += (tcx - s.cx) * 0.12;
       s.cy += (tcy - s.cy) * 0.12;
+
+      if (s.pouring) {
+        s.pour = Math.min(1, (performance.now() - s.pourStart) / 360);
+        if (s.pour >= 1) {
+          s.pouring = false;
+          s.orange = 1;
+        }
+      } else if (s.draining) {
+        s.pour = Math.min(1, (performance.now() - s.pourStart) / 260);
+        if (s.pour >= 1) {
+          s.draining = false;
+          s.orange = 0;
+        }
+      }
 
       if (s.ripActive) {
         s.ripR += (s.ripMax - s.ripR) * 0.11;
@@ -315,6 +406,8 @@ export function LiquidButton({
         !s.hovered &&
         !s.pressed &&
         !s.ripActive &&
+        !s.pouring &&
+        !s.draining &&
         s.fill < 0.01 &&
         maxEnergy < 0.06 &&
         Math.abs(s.cx) < 0.05 &&
@@ -338,9 +431,40 @@ export function LiquidButton({
     rafRef.current = window.requestAnimationFrame(tick);
   }, [renderFrame]);
 
-  // Synchronize SVG attributes before browser paint on activation AND on variant switch
-  // (prevents first-hover blink at wrong position and ghost -> primary opacity staleness).
+  // Synchronize SVG attributes before browser paint on activation AND on variant switch.
+  // Switching ghost/secondary <-> primary triggers a soft liquid pour/drain across the pill.
   useLayoutEffect(() => {
+    variantRef.current = variant;
+    const s = sim.current;
+    if (prevVariantRef.current !== variant) {
+      const prev = prevVariantRef.current;
+      prevVariantRef.current = variant;
+      s.fill = 0;
+      s.tFill = 0;
+      holdFillRef.current = s.hovered || s.pressed;
+
+      if (waveActive && !prefersReducedMotion()) {
+        if (variant === "primary" && prev !== "primary") {
+          s.pouring = true;
+          s.draining = false;
+          s.pour = 0;
+          s.pourStart = performance.now();
+          s.pourFrom = Math.min(1, Math.max(0, s.orange));
+          s.ox = s.tx;
+          s.oy = s.ty;
+        } else if (prev === "primary" && variant !== "primary") {
+          s.draining = true;
+          s.pouring = false;
+          s.pour = 0;
+          s.pourStart = performance.now();
+          s.pourFrom = Math.min(1, Math.max(0, s.orange));
+        }
+      } else {
+        s.pouring = false;
+        s.draining = false;
+        s.orange = variant === "primary" ? 1 : 0;
+      }
+    }
     if (!waveActive || !svgRef.current) return;
     renderFrame();
     startLoop();
@@ -377,6 +501,7 @@ export function LiquidButton({
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     const s = sim.current;
+    holdFillRef.current = false;
     s.hovered = true;
     s.tx = x;
     s.ty = y;
@@ -435,6 +560,7 @@ export function LiquidButton({
       const rad = Math.min(36, Math.max(18, Math.min(rect.width, rect.height) * 0.68));
       impulseAt(x, y, variant === "ghost" ? 3.2 : 4.2, rad, true);
     }
+    holdFillRef.current = false;
     s.hovered = false;
     s.pressed = false;
     setHovered(false);
@@ -485,6 +611,7 @@ export function LiquidButton({
 
   const onCancel = () => {
     const s = sim.current;
+    holdFillRef.current = false;
     s.hovered = false;
     s.pressed = false;
     setHovered(false);
@@ -496,6 +623,10 @@ export function LiquidButton({
     if (e.detail === 0 && !disabled && !prefersReducedMotion()) {
       const rect = ensureGeometry(e.currentTarget);
       const s = sim.current;
+      s.tx = rect.width / 2;
+      s.ty = rect.height / 2;
+      s.bx = s.tx;
+      s.by = s.ty;
       s.ripActive = true;
       s.ripX = rect.width / 2;
       s.ripY = rect.height / 2;
@@ -520,12 +651,16 @@ export function LiquidButton({
           : "button-md";
   const classes = `button ${variantClass} ${sizeClass} ${className}`.trim();
 
-  // Unique SVG IDs per button instance.
+  // Constant SVG gradient IDs per button instance (never changed on variant switch).
+  // All base & fill layers stay mounted so browsers never drop a frame re-resolving url(#id).
   const shapeId = `wp-${uid}`;
-  const baseId = `wb-${uid}`;
-  const fillId = `wf-${uid}`;
+  const glassBaseId = `wbg-${uid}`;
+  const orangeBaseId = `wbo-${uid}`;
+  const boneFillId = `wfb-${uid}`;
+  const orangeFillId = `wfo-${uid}`;
   const sheenId = `ws-${uid}`;
-  const rimId = `wr-${uid}`;
+  const glassRimId = `wrg-${uid}`;
+  const orangeRimId = `wro-${uid}`;
   const clipId = `wc-${uid}`;
 
   const waterSvg = waveBox && !disabled && (
@@ -547,41 +682,37 @@ export function LiquidButton({
           <use href={`#${shapeId}`} />
         </clipPath>
 
-        {/* Base water body */}
-        {variant === "primary" ? (
-          <linearGradient id={baseId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ff733b" />
-            <stop offset="56%" stopColor="#ff5a1f" />
-            <stop offset="100%" stopColor="#e24810" />
-          </linearGradient>
-        ) : (
-          <linearGradient id={baseId} x1="0" y1="0" x2="0" y2="1">
-            <stop
-              offset="0%"
-              stopColor={onLight ? "rgb(13 13 12 / 0.085)" : "rgb(236 232 223 / 0.11)"}
-            />
-            <stop
-              offset="100%"
-              stopColor={onLight ? "rgb(13 13 12 / 0.04)" : "rgb(236 232 223 / 0.045)"}
-            />
-          </linearGradient>
-        )}
+        {/* Glass base water body (ghost / secondary) */}
+        <linearGradient id={glassBaseId} x1="0" y1="0" x2="0" y2="1">
+          <stop
+            offset="0%"
+            stopColor={onLight ? "rgb(13 13 12 / 0.085)" : "rgb(236 232 223 / 0.11)"}
+          />
+          <stop
+            offset="100%"
+            stopColor={onLight ? "rgb(13 13 12 / 0.04)" : "rgb(236 232 223 / 0.045)"}
+          />
+        </linearGradient>
 
-        {/* Cursor-following inner liquid fill */}
-        <radialGradient ref={fillGradRef} id={fillId} gradientUnits="userSpaceOnUse">
-          {variant === "primary" ? (
-            <>
-              <stop offset="0%" stopColor="#f8f4ed" />
-              <stop offset="68%" stopColor="#ece8df" />
-              <stop offset="100%" stopColor="rgb(236 232 223 / 0)" />
-            </>
-          ) : (
-            <>
-              <stop offset="0%" stopColor="#ff7038" />
-              <stop offset="68%" stopColor="#ff5a1f" />
-              <stop offset="100%" stopColor="rgb(255 90 31 / 0)" />
-            </>
-          )}
+        {/* Signal orange base water body (primary) */}
+        <linearGradient id={orangeBaseId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ff733b" />
+          <stop offset="56%" stopColor="#ff5a1f" />
+          <stop offset="100%" stopColor="#e24810" />
+        </linearGradient>
+
+        {/* Bone-white hover liquid fill (primary) */}
+        <radialGradient ref={boneFillGradRef} id={boneFillId} gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#f8f4ed" />
+          <stop offset="68%" stopColor="#ece8df" />
+          <stop offset="100%" stopColor="rgb(236 232 223 / 0)" />
+        </radialGradient>
+
+        {/* Signal orange liquid fill (secondary hover + ghost->primary click pour) */}
+        <radialGradient ref={orangeFillGradRef} id={orangeFillId} gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ff7a42" />
+          <stop offset="65%" stopColor="#ff5a1f" />
+          <stop offset="100%" stopColor="rgb(255 90 31 / 0)" />
         </radialGradient>
 
         {/* Wet specular meniscus highlight */}
@@ -591,48 +722,40 @@ export function LiquidButton({
           <stop offset="100%" stopColor="rgb(255 255 255 / 0)" />
         </radialGradient>
 
-        {/* Curved edge glint */}
-        <linearGradient id={rimId} x1="0" y1="0" x2="0" y2="1">
-          <stop
-            offset="0%"
-            stopColor={
-              variant === "primary"
-                ? "rgb(255 255 255 / 0.55)"
-                : onLight
-                  ? "rgb(13 13 12 / 0.16)"
-                  : "rgb(255 255 255 / 0.26)"
-            }
-          />
+        {/* Curved edge glint — glass */}
+        <linearGradient id={glassRimId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={onLight ? "rgb(13 13 12 / 0.16)" : "rgb(255 255 255 / 0.26)"} />
           <stop offset="55%" stopColor={onLight ? "rgb(13 13 12 / 0.05)" : "rgb(255 255 255 / 0.06)"} />
-          <stop
-            offset="100%"
-            stopColor={
-              variant === "primary"
-                ? "rgb(140 32 0 / 0.25)"
-                : onLight
-                  ? "rgb(13 13 12 / 0.09)"
-                  : "rgb(255 255 255 / 0.08)"
-            }
-          />
+          <stop offset="100%" stopColor={onLight ? "rgb(13 13 12 / 0.09)" : "rgb(255 255 255 / 0.08)"} />
+        </linearGradient>
+
+        {/* Curved edge glint — orange */}
+        <linearGradient id={orangeRimId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgb(255 255 255 / 0.55)" />
+          <stop offset="55%" stopColor={onLight ? "rgb(13 13 12 / 0.05)" : "rgb(255 255 255 / 0.06)"} />
+          <stop offset="100%" stopColor="rgb(140 32 0 / 0.25)" />
         </linearGradient>
       </defs>
 
-      {/* Deforming base water silhouette */}
+      {/* Static base layers cross-faded solely via opacity */}
       <use
-        ref={baseUseRef}
+        ref={glassBaseUseRef}
         href={`#${shapeId}`}
-        fill={`url(#${baseId})`}
-        opacity={variant === "ghost" ? 0 : 1}
+        fill={`url(#${glassBaseId})`}
+        opacity="0"
+      />
+      <use
+        ref={orangeBaseUseRef}
+        href={`#${shapeId}`}
+        fill={`url(#${orangeBaseId})`}
+        opacity="0"
       />
 
-      {/* Inner liquid fill, specular wet sheen, and click meniscus ripple clipped cleanly to the living edge */}
+      {/* Inner liquid pours, specular wet sheen, and click meniscus ripple clipped cleanly to the living edge */}
       <g clipPath={`url(#${clipId})`}>
-        {variant !== "ghost" && (
-          <>
-            <use ref={fillUseRef} href={`#${shapeId}`} fill={`url(#${fillId})`} opacity="0" />
-            <use ref={sheenUseRef} href={`#${shapeId}`} fill={`url(#${sheenId})`} opacity="0" />
-          </>
-        )}
+        <use ref={orangeFillUseRef} href={`#${shapeId}`} fill={`url(#${orangeFillId})`} opacity="0" />
+        <use ref={boneFillUseRef} href={`#${shapeId}`} fill={`url(#${boneFillId})`} opacity="0" />
+        <use ref={sheenUseRef} href={`#${shapeId}`} fill={`url(#${sheenId})`} opacity="0" />
         <circle
           ref={rippleRef}
           fill="none"
@@ -642,14 +765,22 @@ export function LiquidButton({
         />
       </g>
 
-      {/* Glossy rim stroke hugging the moving water surface */}
+      {/* Glossy rim strokes hugging the moving water surface */}
       <use
-        ref={rimUseRef}
+        ref={glassRimUseRef}
         href={`#${shapeId}`}
         fill="none"
-        stroke={`url(#${rimId})`}
+        stroke={`url(#${glassRimId})`}
         strokeWidth="1.15"
-        opacity={variant === "ghost" ? 0 : 1}
+        opacity="0"
+      />
+      <use
+        ref={orangeRimUseRef}
+        href={`#${shapeId}`}
+        fill="none"
+        stroke={`url(#${orangeRimId})`}
+        strokeWidth="1.15"
+        opacity="0"
       />
     </svg>
   );
